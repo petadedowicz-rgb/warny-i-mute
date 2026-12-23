@@ -1,6 +1,8 @@
 package pl.warnmute;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
@@ -118,12 +120,20 @@ public class WarnMute extends JavaPlugin implements Listener {
 
     private void announce(String action, String type, OfflinePlayer target, String reason,
                           CommandSender admin, int left) {
-        Bukkit.broadcastMessage("§8§m------------------------------\n"
-                + "§cGracz §f" + target.getName() + " §c" + action + "\n"
-                + "§7Powód: §f" + reason + "\n"
-                + "§7" + type + " nadał: §f" + admin.getName() + "\n"
-                + "§7Ilość warnów do bana: §e" + left + "\n"
-                + "§8§m------------------------------");
+        String line = "<gradient:#ff0000:#ffaa00:#ffff00:#55ff55:#00ffff:#5555ff:#ff55ff>";
+        String frame = "<newline>" + line + "▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬</gradient><newline>";
+        String text = frame
+                + "       <bold><gradient:#00eaff:#8a5cff:#ff4fd8>✦ HITBOXMC ✦</gradient></bold><newline><newline>"
+                + " <red>⚠ <white>Gracz <gold><nick></gold> " + action + "<newline>"
+                + " <aqua>✎ Powód: <white><powod><newline>"
+                + " <green>★ " + type + " nadał: <white><admin><newline>"
+                + " <light_purple>⌛ Ilość warnów do bana: <yellow><ilosc>"
+                + frame;
+        Bukkit.broadcast(MiniMessage.miniMessage().deserialize(text,
+                Placeholder.unparsed("nick", String.valueOf(target.getName())),
+                Placeholder.unparsed("powod", reason),
+                Placeholder.unparsed("admin", admin.getName()),
+                Placeholder.unparsed("ilosc", String.valueOf(left))));
     }
 
     private boolean configure(CommandSender sender, String[] args) {

@@ -1,0 +1,27 @@
+name: WarnMute
+version: '1.0'
+main: pl.warnmute.WarnMute
+api-version: '1.20'
+commands:
+  warn: {permission: warnmute.warn, usage: "/warn <nick> [powod]"}
+  unwarn: {permission: warnmute.unwarn, usage: "/unwarn <nick>"}
+  warns: {permission: warnmute.warns, usage: "/warns <nick>"}
+  mute: {permission: warnmute.mute, usage: "/mute <nick> [czas np. 10m, 2h, 1d] [powod]"}
+  unmute: {permission: warnmute.unmute, usage: "/unmute <nick>"}
+  warnconfig: {permission: warnmute.admin, usage: "/warnconfig <limit|czas> <wartosc>"}
+permissions:
+  warnmute.warn: {default: op}
+  warnmute.unwarn: {default: op}
+  warnmute.warns: {default: op}
+  warnmute.mute: {default: op}
+  warnmute.unmute: {default: op}
+  warnmute.admin: {default: op}
+  warnmute.*:
+    default: op
+    children:
+      warnmute.warn: true
+      warnmute.unwarn: true
+      warnmute.warns: true
+      warnmute.mute: true
+      warnmute.unmute: true
+      warnmute.admin: true

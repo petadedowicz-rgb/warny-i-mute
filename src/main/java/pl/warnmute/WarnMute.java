@@ -120,10 +120,9 @@ public class WarnMute extends JavaPlugin implements Listener {
 
     private void announce(String action, String type, OfflinePlayer target, String reason,
                           CommandSender admin, int left) {
-        String line = "<gradient:#ff0000:#ffaa00:#ffff00:#55ff55:#00ffff:#5555ff:#ff55ff>";
-        String frame = "<newline>" + line + "▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬</gradient><newline>";
+        String frame = "<newline><green><bold>▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆</bold></green><newline>";
         String text = frame
-                + "       <bold><gradient:#00eaff:#8a5cff:#ff4fd8>✦ HITBOXMC ✦</gradient></bold><newline><newline>"
+                + "       <green><bold>✦ HITBOXMC ✦</bold></green><newline><newline>"
                 + " <red>⚠ <white>Gracz <gold><nick></gold> " + action + "<newline>"
                 + " <aqua>✎ Powód: <white><powod><newline>"
                 + " <green>★ " + type + " nadał: <white><admin><newline>"

@@ -84,17 +84,12 @@ public class WarnMute extends JavaPlugin implements Listener {
                 String reason = args.length > 1 ? String.join(" ", Arrays.copyOfRange(args, 1, args.length)) : "brak powodu";
                 int limit = getConfig().getInt("limit-warnow", 5);
                 warns++;
-                if (online != null) online.sendMessage("§cDostales warna (" + warns + "/" + limit + "): " + reason);
-                sender.sendMessage("§a" + args[0] + " ma " + warns + "/" + limit + " warnow.");
+                announce("otrzymał warna", "Warna", target, reason, sender, Math.max(0, limit - warns));
                 if (warns >= limit) {
-                    String time = getConfig().getString("czas-bana", "2d");
-                    long ms = parseTime(time);
-                    if (ms < 0) ms = parseTime("2d");
-                    String msg = "Limit warnow. Ostatni powod: " + reason;
-                    Date until = new Date(System.currentTimeMillis() + ms);
-                    target.ban(msg, until, sender.getName());
-                    if (online != null) online.kickPlayer(msg);
-                    sender.sendMessage("§c" + args[0] + " dostal bana.");
+                    String ban = getConfig().getString("komenda-bana", "ban %player% %czas% Limit Warnów")
+                            .replace("%player%", target.getName())
+                            .replace("%czas%", getConfig().getString("czas-bana", "2d"));
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(), ban);
                     warns = 0;
                 }
                 data.set(path, warns);
@@ -107,9 +102,9 @@ public class WarnMute extends JavaPlugin implements Listener {
                 mutes.put(id, until);
                 data.set("mutes." + id, until);
                 save();
-                String length = ms < 0 ? "na stale" : "na " + args[1];
-                sender.sendMessage("§aWyciszono " + args[0] + " " + length + ".");
-                if (online != null) online.sendMessage("§cZostales wyciszony " + length + ". " + reason);
+                if (reason.isBlank()) reason = "brak powodu";
+                int left = Math.max(0, getConfig().getInt("limit-warnow", 5) - warns);
+                announce("został wyciszony", "Mute", target, reason, sender, left);
             }
             case "unmute" -> {
                 mutes.remove(id);
@@ -119,6 +114,16 @@ public class WarnMute extends JavaPlugin implements Listener {
             }
         }
         return true;
+    }
+
+    private void announce(String action, String type, OfflinePlayer target, String reason,
+                          CommandSender admin, int left) {
+        Bukkit.broadcastMessage("§8§m------------------------------\n"
+                + "§cGracz §f" + target.getName() + " §c" + action + "\n"
+                + "§7Powód: §f" + reason + "\n"
+                + "§7" + type + " nadał: §f" + admin.getName() + "\n"
+                + "§7Ilość warnów do bana: §e" + left + "\n"
+                + "§8§m------------------------------");
     }
 
     private boolean configure(CommandSender sender, String[] args) {
